@@ -63,5 +63,9 @@
     "joinSchool": "Rejoindre l'école",
     "pickOption": "Choisir une option",
     "joinMyInlingua": "Rejoindre sur my.inlingua",
-    "myInlinguaUnavailable": "Impossible d'ouvrir my.inlingua. Réessayez dans un instant."
+    "myInlinguaUnavailable": "Impossible d'ouvrir my.inlingua. Réessayez dans un instant.",
+    "absenceReason": "Motif",
+    "absenceReasonExcused": "Excusée",
+    "absenceReasonUnexcused": "Non excusée",
+    "absenceReasonParagraph14": "Absent selon § 14 (4) IntV"
 }

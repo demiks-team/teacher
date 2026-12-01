@@ -21,6 +21,8 @@ class AttendanceCreationModel {
     this.attendances,
     this.topicIds,
     this.topics,
+    this.absenceReasons,
+    this.fundedGroupEnrollmentIds,
   });
 
   int? groupSessionId;
@@ -30,6 +32,9 @@ class AttendanceCreationModel {
   List<AttendanceModel>? attendances;
   List<int>? topicIds;
   List<TopicModel>? topics;
+  // Funded classes only (output): the absence reasons to offer and the rows they apply to.
+  List<FundingAbsenceReason>? absenceReasons;
+  List<int>? fundedGroupEnrollmentIds;
 
   factory AttendanceCreationModel.fromJson(Map<String, dynamic> json) =>
       AttendanceCreationModel(
@@ -52,6 +57,14 @@ class AttendanceCreationModel {
                   .map((item) => TopicModel.fromJson(item))
                   .toList()
             : null,
+        absenceReasons: json["absenceReasons"] != null
+            ? (json["absenceReasons"] as List)
+                  .map((item) => FundingAbsenceReason.fromJson(item))
+                  .toList()
+            : null,
+        fundedGroupEnrollmentIds: json["fundedGroupEnrollmentIds"] != null
+            ? List<int>.from(json["fundedGroupEnrollmentIds"])
+            : null,
       );
   Map<String, dynamic> toJson() {
     List<Map<String, dynamic>> attendancesJsonList =
@@ -64,6 +77,21 @@ class AttendanceCreationModel {
       "notes": notes,
       'attendances': attendancesJsonList,
       'topicIds': topicIds,
+      'absenceReasons': absenceReasons?.map((r) => r.toJson()).toList(),
+      'fundedGroupEnrollmentIds': fundedGroupEnrollmentIds,
     };
   }
+}
+
+/// A reason a funded class's programme offers for an absence (code stored on the attendance).
+class FundingAbsenceReason {
+  FundingAbsenceReason({required this.code, this.labelKey});
+
+  String code;
+  String? labelKey;
+
+  factory FundingAbsenceReason.fromJson(Map<String, dynamic> json) =>
+      FundingAbsenceReason(code: json["code"], labelKey: json["labelKey"]);
+
+  Map<String, dynamic> toJson() => {"code": code, "labelKey": labelKey};
 }

@@ -216,4 +216,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get myInlinguaUnavailable =>
       'my.inlingua could not be opened. Try again in a moment.';
+
+  @override
+  String get absenceReason => 'Reason';
+
+  @override
+  String get absenceReasonExcused => 'Excused';
+
+  @override
+  String get absenceReasonUnexcused => 'Unexcused';
+
+  @override
+  String get absenceReasonParagraph14 => 'Absent under § 14 (4) IntV';
 }

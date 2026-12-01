@@ -436,6 +436,10 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       switch (value) {
         case 0: // onTime
           absenceCtrl.text = '0';
+          // On time: no absence reason.
+          if (index < (attendanceCreation?.attendances?.length ?? 0)) {
+            attendanceCreation!.attendances![index].absenceReasonCode = null;
+          }
           break;
 
         case 3:
@@ -449,6 +453,31 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
       _formKey.currentState?.validate();
     });
+  }
+
+  /// Funded classes (e.g. BAMF): the reason picker shows for funded students who missed (part of) the session.
+  bool isFundedRow(int index) {
+    final reasons = attendanceCreation?.absenceReasons;
+    final rows = attendanceCreation?.attendances;
+    if (reasons == null || reasons.isEmpty || rows == null || index >= rows.length) {
+      return false;
+    }
+    return (attendanceCreation!.fundedGroupEnrollmentIds ?? const <int>[])
+        .contains(rows[index].groupEnrollmentId);
+  }
+
+  String absenceReasonLabel(BuildContext context, String code) {
+    final l = AppLocalizations.of(context)!;
+    switch (code) {
+      case 'E':
+        return l.absenceReasonExcused;
+      case 'U':
+        return l.absenceReasonUnexcused;
+      case 'P14':
+        return l.absenceReasonParagraph14;
+      default:
+        return code;
+    }
   }
 
   void onChangedAttendanceStatusAll(int value) {
@@ -598,6 +627,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           attendanceCreation!.attendances![index].groupEnrollmentId;
 
       attendance.status = selectedStatusValues[index];
+
+      // Funded rows always say what they mean ("" clears); other rows send null, which keeps any stored reason.
+      attendance.absenceReasonCode = isFundedRow(index)
+          ? (attendanceCreation!.attendances![index].absenceReasonCode ?? '')
+          : null;
 
       if (studentNotesControllers[index].value.text.isNotEmpty) {
         attendance.notesForStudent = studentNotesControllers[index].value.text;
@@ -1324,6 +1358,36 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                             },
                                             autovalidateMode:
                                                 AutovalidateMode.always,
+                                          ),
+                                        ),
+
+                                      // Funded classes only (e.g. BAMF): excused / unexcused, needed for the section billing.
+                                      if (isFundedRow(index) &&
+                                          (selectedStatusValues[index] == 1 ||
+                                              selectedStatusValues[index] == 2 ||
+                                              selectedStatusValues[index] == 3))
+                                        Padding(
+                                          padding: const EdgeInsets.only(bottom: 8.0),
+                                          child: DropdownButtonFormField<String>(
+                                            key: ValueKey('absence-reason-${attendanceCreation!.attendances![index].groupEnrollmentId}'),
+                                            initialValue: attendanceCreation!.attendances![index].absenceReasonCode,
+                                            decoration: InputDecoration(
+                                              labelText: AppLocalizations.of(context)!.absenceReason,
+                                            ),
+                                            items: [
+                                              const DropdownMenuItem<String>(value: null, child: Text('–')),
+                                              ...attendanceCreation!.absenceReasons!.map(
+                                                (r) => DropdownMenuItem<String>(
+                                                  value: r.code,
+                                                  child: Text(absenceReasonLabel(context, r.code)),
+                                                ),
+                                              ),
+                                            ],
+                                            onChanged: (value) {
+                                              setState(() {
+                                                attendanceCreation!.attendances![index].absenceReasonCode = value;
+                                              });
+                                            },
                                           ),
                                         ),
 
