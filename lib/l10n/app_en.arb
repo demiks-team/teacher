@@ -35,7 +35,7 @@
     "addOtherStudentsToAttendanceList": "Do you want to add other students to the attendance list?",
     "cancelled": "Cancelled",
     "requested": "Requested",
-    "missedAttendances": "Missed Attendances",
+    "missedAttendances": "Pending Attendance",
     "missedAttendancesEmptyList": "Good job! You've all done with the class attendance.",    
     "listOfTodaysClasses": "Today's Classes",
     "tempRegistrationPath": "Please consider creating an account on Demiks Admin first.",

@@ -35,7 +35,7 @@
     "addOtherStudentsToAttendanceList": "¿Quieres agregar otros estudiantes a la lista de asistencia?",   
     "cancelled": "Cancelado", 
     "requested": "Solicitado",
-    "missedAttendances": "Asistencias perdidas", 
+    "missedAttendances": "Asistencias pendientes", 
     "missedAttendancesEmptyList": "¡Buen trabajo! Todos ustedes han hecho con la asistencia a clase.",        
     "listOfTodaysClasses": "Lista de las clases de hoy",
     "tempRegistrationPath": "Considere primero crear una cuenta en Demiks Admin.",

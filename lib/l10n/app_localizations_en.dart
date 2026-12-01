@@ -120,7 +120,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requested => 'Requested';
 
   @override
-  String get missedAttendances => 'Missed Attendances';
+  String get missedAttendances => 'Pending Attendance';
 
   @override
   String get missedAttendancesEmptyList =>
