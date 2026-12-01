@@ -1,7 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:teacher/l10n/app_localizations.dart';
 import 'package:teacher/src/infrastructure/notification.dart';
@@ -93,16 +93,24 @@ class ErrorsInterceptor extends Interceptor {
             var user = await SecureStorage.getCurrentUser();
             SecureStorage.removeCurrentUser();
             if (user != null) {
-              await authService.refreshToken(user.refresh!);
+              // A failed refresh or retry is passed on to the caller like any other request
+              // error, instead of escaping this handler as an uncaught exception.
+              try {
+                await authService.refreshToken(user.refresh!);
 
-              final opts = Options(
-                  method: err.requestOptions.method,
-                  headers: err.requestOptions.headers);
-              final cloneReq = await dio.request(err.requestOptions.path,
-                  options: opts,
-                  data: err.requestOptions.data,
-                  queryParameters: err.requestOptions.queryParameters);
-              return handler.resolve(cloneReq);
+                final opts = Options(
+                    method: err.requestOptions.method,
+                    headers: err.requestOptions.headers);
+                final cloneReq = await dio.request(err.requestOptions.path,
+                    options: opts,
+                    data: err.requestOptions.data,
+                    queryParameters: err.requestOptions.queryParameters);
+                return handler.resolve(cloneReq);
+              } on DioException catch (retryError) {
+                return handler.next(retryError);
+              } catch (_) {
+                return handler.next(err);
+              }
             } else {
               Navigator.of(currentContext, rootNavigator: true)
                   .push(MaterialPageRoute(builder: (_) => const LoginScreen()));
@@ -123,13 +131,32 @@ class ErrorsInterceptor extends Interceptor {
       case DioExceptionType.cancel:
         break;
       case DioExceptionType.unknown:
-        if (kDebugMode) {
-          print('Other workssss');
+        // After the app comes back from the background, iOS can hand Dio a keep-alive socket it
+        // already closed ("Bad file descriptor", "Connection reset"). The request never reached
+        // the server, so a read-only request is safe to send once more on a fresh connection.
+        if (_isStaleConnection(err) && _canRetry(err.requestOptions)) {
+          err.requestOptions.extra[_retriedKey] = true;
+          try {
+            return handler.resolve(await dio.fetch(err.requestOptions));
+          } on DioException catch (retryError) {
+            return handler.next(retryError);
+          }
         }
       // throw NoInternetConnectionException(err.requestOptions);
     }
 
     return handler.next(err);
+  }
+
+  static const _retriedKey = 'retriedAfterStaleConnection';
+
+  static bool _isStaleConnection(DioException err) =>
+      err.error is SocketException || err.error is HttpException;
+
+  static bool _canRetry(RequestOptions options) {
+    final method = options.method.toUpperCase();
+    return (method == 'GET' || method == 'HEAD') &&
+        options.extra[_retriedKey] != true;
   }
 }
 

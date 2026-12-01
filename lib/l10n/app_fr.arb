@@ -35,7 +35,7 @@
     "addOtherStudentsToAttendanceList": "Souhaitez-vous ajouter d’autres étudiants à la liste de présence ?",   
     "cancelled": "Annulé", 
     "requested": "Demandé",         
-    "missedAttendances": "Participations manquées", 
+    "missedAttendances": "Présences en attente", 
     "missedAttendancesEmptyList": "Bon travail ! Vous en avez tous terminé avec la présence en classe.",            
     "listOfTodaysClasses": "Liste des cours du jour",
     "tempRegistrationPath": "Veuillez d'abord envisager de créer un compte sur Demiks Admin.",
@@ -61,5 +61,11 @@
     "chapter": "Chapitre",   
     "switchAccount": "Changer de compte",
     "joinSchool": "Rejoindre l'école",
-    "pickOption": "Choisir une option"
+    "pickOption": "Choisir une option",
+    "joinMyInlingua": "Rejoindre sur my.inlingua",
+    "myInlinguaUnavailable": "Impossible d'ouvrir my.inlingua. Réessayez dans un instant.",
+    "absenceReason": "Motif",
+    "absenceReasonExcused": "Excusée",
+    "absenceReasonUnexcused": "Non excusée",
+    "absenceReasonParagraph14": "Absent selon § 14 (4) IntV"
 }

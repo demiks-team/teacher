@@ -122,7 +122,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requested => 'Demandé';
 
   @override
-  String get missedAttendances => 'Participations manquées';
+  String get missedAttendances => 'Présences en attente';
 
   @override
   String get missedAttendancesEmptyList =>

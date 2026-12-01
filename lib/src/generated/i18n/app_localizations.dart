@@ -319,7 +319,7 @@ abstract class AppLocalizations {
   /// No description provided for @missedAttendances.
   ///
   /// In en, this message translates to:
-  /// **'Missed Attendances'**
+  /// **'Pending Attendance'**
   String get missedAttendances;
 
   /// No description provided for @missedAttendancesEmptyList.

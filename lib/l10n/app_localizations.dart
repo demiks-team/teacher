@@ -319,7 +319,7 @@ abstract class AppLocalizations {
   /// No description provided for @missedAttendances.
   ///
   /// In en, this message translates to:
-  /// **'Missed Attendances'**
+  /// **'Pending Attendance'**
   String get missedAttendances;
 
   /// No description provided for @missedAttendancesEmptyList.
@@ -477,6 +477,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick an Option'**
   String get pickOption;
+
+  /// No description provided for @joinMyInlingua.
+  ///
+  /// In en, this message translates to:
+  /// **'Join on my.inlingua'**
+  String get joinMyInlingua;
+
+  /// No description provided for @myInlinguaUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'my.inlingua could not be opened. Try again in a moment.'**
+  String get myInlinguaUnavailable;
+
+  /// No description provided for @absenceReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get absenceReason;
+
+  /// No description provided for @absenceReasonExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused'**
+  String get absenceReasonExcused;
+
+  /// No description provided for @absenceReasonUnexcused.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexcused'**
+  String get absenceReasonUnexcused;
+
+  /// No description provided for @absenceReasonParagraph14.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent under § 14 (4) IntV'**
+  String get absenceReasonParagraph14;
 }
 
 class _AppLocalizationsDelegate

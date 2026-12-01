@@ -17,7 +17,8 @@ class AttendanceModel {
     this.internalNotes,
     this.notesForStudent,
     this.levelId,
-    this.absenceInMinutes
+    this.absenceInMinutes,
+    this.absenceReasonCode,
   });
 
   int id;
@@ -29,6 +30,8 @@ class AttendanceModel {
   String? notesForStudent;
   int? levelId;
   int? absenceInMinutes;
+  // Funded classes only (e.g. BAMF): E excused, U unexcused, P14. Null keeps the stored reason; "" clears it.
+  String? absenceReasonCode;
 
   factory AttendanceModel.fromJson(Map<String, dynamic> json) =>
       AttendanceModel(
@@ -43,6 +46,7 @@ class AttendanceModel {
         notesForStudent: json["notesForStudent"],
         levelId: json["levelId"],
         absenceInMinutes: json["absenceInMinutes"],
+        absenceReasonCode: json["absenceReasonCode"],
       );
   Map<String, dynamic> toJson() => {
         "id": id,
@@ -54,5 +58,6 @@ class AttendanceModel {
         "notesForStudent": notesForStudent,
         "levelId": levelId,
         "absenceInMinutes": absenceInMinutes,
+        "absenceReasonCode": absenceReasonCode,
       };
 }

@@ -120,7 +120,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requested => 'Requested';
 
   @override
-  String get missedAttendances => 'Missed Attendances';
+  String get missedAttendances => 'Pending Attendance';
 
   @override
   String get missedAttendancesEmptyList =>
@@ -209,4 +209,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickOption => 'Pick an Option';
+
+  @override
+  String get joinMyInlingua => 'Join on my.inlingua';
+
+  @override
+  String get myInlinguaUnavailable =>
+      'my.inlingua could not be opened. Try again in a moment.';
+
+  @override
+  String get absenceReason => 'Reason';
+
+  @override
+  String get absenceReasonExcused => 'Excused';
+
+  @override
+  String get absenceReasonUnexcused => 'Unexcused';
+
+  @override
+  String get absenceReasonParagraph14 => 'Absent under § 14 (4) IntV';
 }
