@@ -230,4 +230,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get absenceReasonParagraph14 => 'Absent selon § 14 (4) IntV';
+
+  @override
+  String get studentSignatures => 'Signatures des étudiants';
+
+  @override
+  String get handDeviceToStudents =>
+      'La présence est enregistrée. Veuillez passer l\'appareil à vos étudiants pour que chacun signe la feuille de présence.';
+
+  @override
+  String get startSigning => 'Commencer';
+
+  @override
+  String get skipSignatures => 'Passer';
+
+  @override
+  String get selectYourName => 'Veuillez choisir votre nom dans la liste.';
+
+  @override
+  String get returnDeviceToTeacher =>
+      'Tout le monde a signé. Veuillez rendre l\'appareil à votre enseignant.';
+
+  @override
+  String get signHere => 'Veuillez signer dans le cadre ci-dessous.';
+
+  @override
+  String get clearSignature => 'Effacer';
+
+  @override
+  String get signed => 'Signé';
+
+  @override
+  String get done => 'Terminé';
+
+  @override
+  String get finishSigning => 'Terminer (enseignant)';
 }

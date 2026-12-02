@@ -33,7 +33,8 @@ class GroupModel {
       this.classDurationType,
       this.bookId,
       this.book,
-      this.canTeacherSpecifyTopics});
+      this.canTeacherSpecifyTopics,
+      this.collectSignature});
   int id;
   String? title;
   int? schoolId;
@@ -52,6 +53,8 @@ class GroupModel {
   int? bookId;
   BookModel? book;
   bool? canTeacherSpecifyTopics;
+  // Students sign the attendance list after each session.
+  bool? collectSignature;
 
   factory GroupModel.fromJson(Map<String, dynamic> json) => GroupModel(
         id: json["id"],
@@ -82,6 +85,7 @@ class GroupModel {
         bookId: json["bookId"],
         book: json["book"] != null ? BookModel.fromJson(json["book"]) : null,
         canTeacherSpecifyTopics: json["canTeacherSpecifyTopics"],
+        collectSignature: json["collectSignature"],
       );
   Map<String, dynamic> toJson() => {
         "id": id,
@@ -102,5 +106,6 @@ class GroupModel {
         "bookId": bookId,
         "book": book?.toJson(),
         "canTeacherSpecifyTopics": canTeacherSpecifyTopics,
+        "collectSignature": collectSignature,
       };
 }

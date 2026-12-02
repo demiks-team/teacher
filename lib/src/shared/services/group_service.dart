@@ -7,6 +7,7 @@ import 'package:teacher/src/shared/models/group_session_model.dart';
 
 import '../../authentication/helpers/dio/dio_api.dart';
 import '../models/attendance_creation_model.dart';
+import '../models/attendance_model.dart';
 import '../models/group_enrollment_model.dart';
 import '../models/group_model.dart';
 
@@ -124,5 +125,34 @@ class GroupService {
     } else {
       return false;
     }
+  }
+
+  /// The session's attendances that can sign (everyone not marked absent). The API answers 404 when the
+  /// class does not collect signatures.
+  Future<List<AttendanceModel>> getStudentsForSignature(int groupSessionId) async {
+    var response = await DioApi()
+        .dio
+        .get("${dotenv.env['api']}groups/attendance/group-session/$groupSessionId/signature");
+
+    if (response.statusCode == 200) {
+      List decodedList = jsonDecode(json.encode(response.data));
+      return decodedList.map((dynamic item) => AttendanceModel.fromJson(item)).toList();
+    } else {
+      throw "Unable to retrieve students for signature.";
+    }
+  }
+
+  /// [signatureDataUrl] is a PNG data URL ("data:image/png;base64,...").
+  Future<void> saveAttendanceSignature(
+      int attendanceId, int studentId, String signatureDataUrl) async {
+    await DioApi().dio.put('${dotenv.env['api']}groups/attendance/signature',
+        options: Options(headers: {
+          HttpHeaders.contentTypeHeader: "application/json",
+        }),
+        data: jsonEncode({
+          "attendanceId": attendanceId,
+          "studentId": studentId,
+          "signature": signatureDataUrl,
+        }));
   }
 }

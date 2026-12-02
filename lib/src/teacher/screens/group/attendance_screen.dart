@@ -22,6 +22,7 @@ import '../../../shared/services/group_service.dart';
 import '../../../shared/services/student_progress_area_service.dart';
 import '../../../shared/theme/colors/app_colors.dart';
 import 'student_progress_area_screen.dart';
+import 'student_signature_screen.dart';
 
 class AttendanceScreen extends StatefulWidget {
   final AttendanceQModel attendanceQModel;
@@ -665,6 +666,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       await _groupService.saveAttendance(att);
       if (!mounted) return;
 
+      await collectSignatures();
+      if (!mounted) return;
+
       bool hasProgressAreas = false;
       try {
         hasProgressAreas = await _progressAreaService.hasAnyProgressArea(
@@ -723,6 +727,33 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         isSaving = false;
       });
     }
+  }
+
+  /// Classes with "Collect signature": students sign on this device before the teacher moves on.
+  /// collectSignature == null (field not sent) still asks the API, which answers 404 when it is off.
+  Future<void> collectSignatures() async {
+    if (widget.attendanceQModel.group?.collectSignature == false) return;
+
+    List<AttendanceModel> toSign;
+    try {
+      toSign = await _groupService
+          .getStudentsForSignature(widget.attendanceQModel.groupSession!.id);
+    } catch (e) {
+      return;
+    }
+    if (!mounted || toSign.isEmpty || toSign.every((a) => a.didStudentSign == true)) {
+      return;
+    }
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => StudentSignatureScreen(
+          groupTitle: widget.attendanceQModel.group!.title ?? '',
+          attendances: toSign,
+        ),
+      ),
+    );
   }
 
   List<int> selectedStatusValues = [];

@@ -228,4 +228,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get absenceReasonParagraph14 => 'Absent under § 14 (4) IntV';
+
+  @override
+  String get studentSignatures => 'Student signatures';
+
+  @override
+  String get handDeviceToStudents =>
+      'Attendance is saved. Please hand the device to your students so each of them can sign the attendance list.';
+
+  @override
+  String get startSigning => 'Start';
+
+  @override
+  String get skipSignatures => 'Skip';
+
+  @override
+  String get selectYourName => 'Please select your name from the list.';
+
+  @override
+  String get returnDeviceToTeacher =>
+      'Everyone has signed. Please return the device to your teacher.';
+
+  @override
+  String get signHere => 'Please sign in the box below.';
+
+  @override
+  String get clearSignature => 'Clear';
+
+  @override
+  String get signed => 'Signed';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get finishSigning => 'Finish (teacher)';
 }

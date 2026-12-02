@@ -513,6 +513,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Absent under § 14 (4) IntV'**
   String get absenceReasonParagraph14;
+
+  /// No description provided for @studentSignatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Student signatures'**
+  String get studentSignatures;
+
+  /// No description provided for @handDeviceToStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is saved. Please hand the device to your students so each of them can sign the attendance list.'**
+  String get handDeviceToStudents;
+
+  /// No description provided for @startSigning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startSigning;
+
+  /// No description provided for @skipSignatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipSignatures;
+
+  /// No description provided for @selectYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your name from the list.'**
+  String get selectYourName;
+
+  /// No description provided for @returnDeviceToTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has signed. Please return the device to your teacher.'**
+  String get returnDeviceToTeacher;
+
+  /// No description provided for @signHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in the box below.'**
+  String get signHere;
+
+  /// No description provided for @clearSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearSignature;
+
+  /// No description provided for @signed.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get signed;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @finishSigning.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish (teacher)'**
+  String get finishSigning;
 }
 
 class _AppLocalizationsDelegate

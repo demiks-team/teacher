@@ -67,5 +67,16 @@
     "absenceReason": "Motivo",
     "absenceReasonExcused": "Justificada",
     "absenceReasonUnexcused": "Injustificada",
-    "absenceReasonParagraph14": "Ausente según § 14 (4) IntV"
+    "absenceReasonParagraph14": "Ausente según § 14 (4) IntV",
+    "studentSignatures": "Firmas de los estudiantes",
+    "handDeviceToStudents": "La asistencia se ha guardado. Entrega el dispositivo a tus estudiantes para que cada uno firme la lista de asistencia.",
+    "startSigning": "Empezar",
+    "skipSignatures": "Omitir",
+    "selectYourName": "Selecciona tu nombre en la lista.",
+    "returnDeviceToTeacher": "Todos han firmado. Devuelve el dispositivo a tu profesor.",
+    "signHere": "Firma en el recuadro de abajo.",
+    "clearSignature": "Borrar",
+    "signed": "Firmado",
+    "done": "Listo",
+    "finishSigning": "Terminar (profesor)"
 }

@@ -67,5 +67,16 @@
     "absenceReason": "Reason",
     "absenceReasonExcused": "Excused",
     "absenceReasonUnexcused": "Unexcused",
-    "absenceReasonParagraph14": "Absent under § 14 (4) IntV"
+    "absenceReasonParagraph14": "Absent under § 14 (4) IntV",
+    "studentSignatures": "Student signatures",
+    "handDeviceToStudents": "Attendance is saved. Please hand the device to your students so each of them can sign the attendance list.",
+    "startSigning": "Start",
+    "skipSignatures": "Skip",
+    "selectYourName": "Please select your name from the list.",
+    "returnDeviceToTeacher": "Everyone has signed. Please return the device to your teacher.",
+    "signHere": "Please sign in the box below.",
+    "clearSignature": "Clear",
+    "signed": "Signed",
+    "done": "Done",
+    "finishSigning": "Finish (teacher)"
 }
