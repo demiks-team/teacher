@@ -301,4 +301,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skip => 'Skip';
+
+  @override
+  String get joinsHybridClassOnline => 'Joins this hybrid class online.';
 }

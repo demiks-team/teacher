@@ -158,9 +158,34 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         .getGroupEnrollments(widget.attendanceQModel.group!.id);
     await getGroupEnrollments.then((result) {
       setState(() {
+        onlineEnrollmentIds = result.where((e) => e.joinsOnline).map((e) => e.id).toSet();
         setGroupStudentsExceptSessionStudents(result);
       });
     });
+  }
+
+  /// Hybrid class (room + online): the group enrollments whose student joins online.
+  Set<int> onlineEnrollmentIds = {};
+
+  /// Camera icon with a tooltip next to a student who joins this hybrid class online; nothing otherwise.
+  Widget onlineStudentIcon(int? groupEnrollmentId) {
+    if (widget.attendanceQModel.group?.isHybrid != true ||
+        groupEnrollmentId == null ||
+        !onlineEnrollmentIds.contains(groupEnrollmentId)) {
+      return const SizedBox.shrink();
+    }
+    final message = AppLocalizations.of(context)!.joinsHybridClassOnline;
+    return Padding(
+      padding: const EdgeInsets.only(left: 6),
+      child: Tooltip(
+        message: message,
+        triggerMode: TooltipTriggerMode.tap,
+        child: Semantics(
+          label: message,
+          child: Icon(Icons.videocam, size: 20, color: HexColor.fromHex(AppColors.primaryColor)),
+        ),
+      ),
+    );
   }
 
   Future<void> getSchoolLevels() async {
@@ -1280,6 +1305,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                               ),
                                             ),
                                           ),
+                                          onlineStudentIcon(attendanceCreation!.attendances![index].groupEnrollment?.id),
                                         ],
                                       ),
                                       Builder(builder: (context) {
@@ -1565,6 +1591,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                             ),
                                           ),
                                         ),
+                                        onlineStudentIcon(groupEnrollment.id),
                                       ],
                                     ),
                                 ],

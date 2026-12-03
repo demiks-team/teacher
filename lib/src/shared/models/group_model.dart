@@ -34,7 +34,8 @@ class GroupModel {
       this.bookId,
       this.book,
       this.canTeacherSpecifyTopics,
-      this.collectSignature});
+      this.collectSignature,
+      this.classHoldingStatus});
   int id;
   String? title;
   int? schoolId;
@@ -55,6 +56,10 @@ class GroupModel {
   bool? canTeacherSpecifyTopics;
   // Students sign the attendance list after each session.
   bool? collectSignature;
+  // Api ClassHoldingStatus: 1 online, 2 school, 3 other address, 4 hybrid (room + online).
+  int? classHoldingStatus;
+
+  bool get isHybrid => classHoldingStatus == 4;
 
   factory GroupModel.fromJson(Map<String, dynamic> json) => GroupModel(
         id: json["id"],
@@ -86,6 +91,7 @@ class GroupModel {
         book: json["book"] != null ? BookModel.fromJson(json["book"]) : null,
         canTeacherSpecifyTopics: json["canTeacherSpecifyTopics"],
         collectSignature: json["collectSignature"],
+        classHoldingStatus: json["classHoldingStatus"],
       );
   Map<String, dynamic> toJson() => {
         "id": id,
@@ -107,5 +113,6 @@ class GroupModel {
         "book": book?.toJson(),
         "canTeacherSpecifyTopics": canTeacherSpecifyTopics,
         "collectSignature": collectSignature,
+        "classHoldingStatus": classHoldingStatus,
       };
 }

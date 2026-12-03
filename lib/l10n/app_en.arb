@@ -90,5 +90,6 @@
     "homeworkNumberOfDays": "Number of days",
     "homeworkGraded": "Grade this homework",
     "homeworkMaxGrade": "Maximum grade",
-    "skip": "Skip"
+    "skip": "Skip",
+    "joinsHybridClassOnline": "Joins this hybrid class online."
 }

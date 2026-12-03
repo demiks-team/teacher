@@ -651,6 +651,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip'**
   String get skip;
+
+  /// No description provided for @joinsHybridClassOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Joins this hybrid class online.'**
+  String get joinsHybridClassOnline;
 }
 
 class _AppLocalizationsDelegate

@@ -90,5 +90,6 @@
     "homeworkNumberOfDays": "Nombre de jours",
     "homeworkGraded": "Noter ce devoir",
     "homeworkMaxGrade": "Note maximale",
-    "skip": "Passer"
+    "skip": "Passer",
+    "joinsHybridClassOnline": "Suit cette classe hybride en ligne."
 }

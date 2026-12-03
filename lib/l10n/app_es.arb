@@ -90,5 +90,6 @@
     "homeworkNumberOfDays": "Número de días",
     "homeworkGraded": "Calificar esta tarea",
     "homeworkMaxGrade": "Nota máxima",
-    "skip": "Omitir"
+    "skip": "Omitir",
+    "joinsHybridClassOnline": "Asiste en línea a esta clase híbrida."
 }
