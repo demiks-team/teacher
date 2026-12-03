@@ -667,10 +667,14 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       await _groupService.saveAttendance(att);
       if (!mounted) return;
 
+      // Steps after saving: signatures → student progress → homework. Each one is optional.
       await collectSignatures();
       if (!mounted) return;
 
-      // First attendance with homework allowed: offer a homework (skippable) before progress.
+      await showProgressAreas(att);
+      if (!mounted) return;
+
+      // First attendance with homework allowed: offer a homework (skippable).
       if (attendanceCreation?.canAddHomework == true) {
         await Navigator.push(
           context,
@@ -684,57 +688,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         if (!mounted) return;
       }
 
-      bool hasProgressAreas = false;
-      try {
-        hasProgressAreas = await _progressAreaService.hasAnyProgressArea(
-            widget.attendanceQModel.group!.courseId);
-      } catch (e) {
-        debugPrint('hasAnyProgressArea error: $e');
-        hasProgressAreas = false;
-      }
-
-      if (!mounted) return;
-
-      if (hasProgressAreas) {
-        try {
-          final groupEnrollmentIds = att.attendances!
-              .where((a) => a.groupEnrollmentId != null)
-              .map((a) => a.groupEnrollmentId!)
-              .toList();
-
-          final filter = ProgressAreaGroupFilterModel(
-            groupSessionId: widget.attendanceQModel.groupSession!.id,
-            groupEnrollmentIds: groupEnrollmentIds,
-          );
-
-          final progressAreaData =
-              await _progressAreaService.getAttendanceStudentProgressAreas(filter);
-
-          if (!mounted) return;
-
-          final hasStudents =
-              progressAreaData.progressAreaGroupSessionStudents?.isNotEmpty ==
-                  true;
-
-          if (hasStudents) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => StudentProgressAreaScreen(
-                  groupTitle:
-                      widget.attendanceQModel.group!.title ?? '',
-                  progressAreaGroupSession: progressAreaData,
-                ),
-              ),
-            );
-            return;
-          }
-        } catch (e) {
-          debugPrint('getAttendanceStudentProgressAreas error: $e');
-          // fall through to normal pop
-        }
-      }
-
       Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
@@ -743,6 +696,53 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       });
     }
   }
+
+  /// The student progress step, when the course has progress areas with students in this session.
+  Future<void> showProgressAreas(AttendanceCreationModel att) async {
+    bool hasProgressAreas = false;
+    try {
+      hasProgressAreas = await _progressAreaService.hasAnyProgressArea(
+          widget.attendanceQModel.group!.courseId);
+    } catch (e) {
+      debugPrint('hasAnyProgressArea error: $e');
+      hasProgressAreas = false;
+    }
+
+    if (!mounted || !hasProgressAreas) return;
+
+    try {
+      final groupEnrollmentIds = att.attendances!
+          .where((a) => a.groupEnrollmentId != null)
+          .map((a) => a.groupEnrollmentId!)
+          .toList();
+
+      final filter = ProgressAreaGroupFilterModel(
+        groupSessionId: widget.attendanceQModel.groupSession!.id,
+        groupEnrollmentIds: groupEnrollmentIds,
+      );
+
+      final progressAreaData =
+          await _progressAreaService.getAttendanceStudentProgressAreas(filter);
+
+      if (!mounted) return;
+
+      if (progressAreaData.progressAreaGroupSessionStudents?.isNotEmpty == true) {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => StudentProgressAreaScreen(
+              groupTitle: widget.attendanceQModel.group!.title ?? '',
+              progressAreaGroupSession: progressAreaData,
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      debugPrint('getAttendanceStudentProgressAreas error: $e');
+      // move on to the next step
+    }
+  }
+
 
   /// Classes with "Collect signature": students sign on this device before the teacher moves on.
   /// collectSignature == null (field not sent) still asks the API, which answers 404 when it is off.
