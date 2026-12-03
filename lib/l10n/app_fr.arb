@@ -17,6 +17,7 @@
     "signUpWithSocialNetworks": "Inscrivez-vous avec les réseaux sociaux",
     "createAnAccount": "Créez un nouveau compte",
     "generalError": "Il y avait un problème. Nous avons enregistré les détails techniques pour une enquête plus approfondie.",
+    "connectionError": "Impossible de joindre le serveur. Vérifiez votre connexion internet et réessayez.",
     "passwordComplexity": "Les mots de passe doivent comporter au moins 8 caractères et contenir au moins 3 des éléments suivants: majuscule (A-Z), minuscule (a-z), nombre (0-9) et caractère spécial (par exemple,!@#$%^&*)",
     "authFailed": "Nom d'utilisateur ou mot de passe erroné.",
     "notificationDismiss": "Entendu",

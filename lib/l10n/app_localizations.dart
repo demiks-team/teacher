@@ -208,6 +208,12 @@ abstract class AppLocalizations {
   /// **'There was a problem. We logged the technical details for further investigation.'**
   String get generalError;
 
+  /// No description provided for @connectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Check your internet connection and try again.'**
+  String get connectionError;
+
   /// No description provided for @passwordComplexity.
   ///
   /// In en, this message translates to:

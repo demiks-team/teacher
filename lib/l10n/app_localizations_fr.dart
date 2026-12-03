@@ -65,6 +65,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il y avait un problème. Nous avons enregistré les détails techniques pour une enquête plus approfondie.';
 
   @override
+  String get connectionError =>
+      'Impossible de joindre le serveur. Vérifiez votre connexion internet et réessayez.';
+
+  @override
   String get passwordComplexity =>
       'Les mots de passe doivent comporter au moins 8 caractères et contenir au moins 3 des éléments suivants: majuscule (A-Z), minuscule (a-z), nombre (0-9) et caractère spécial (par exemple,!@#\$%^&*)';
 
