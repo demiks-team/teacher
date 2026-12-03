@@ -263,4 +263,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finishSigning => 'Finish (teacher)';
+
+  @override
+  String get homework => 'Homework';
+
+  @override
+  String get homeworkStepHint =>
+      'Anything for the class to do before next time? It\'s added to the class\'s Homework tab and is due the next session unless you change it. Leave it empty or skip if there\'s none.';
+
+  @override
+  String get homeworkDescription => 'What should the class do?';
+
+  @override
+  String get homeworkDueIn => 'Due in';
+
+  @override
+  String get homeworkSessions => 'Sessions';
+
+  @override
+  String get homeworkDays => 'Days';
+
+  @override
+  String get homeworkNumberOfSessions => 'Number of sessions';
+
+  @override
+  String get homeworkNumberOfDays => 'Number of days';
+
+  @override
+  String get homeworkGraded => 'Grade this homework';
+
+  @override
+  String get homeworkMaxGrade => 'Maximum grade';
+
+  @override
+  String get skip => 'Skip';
 }

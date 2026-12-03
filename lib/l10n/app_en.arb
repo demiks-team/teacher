@@ -78,5 +78,16 @@
     "clearSignature": "Clear",
     "signed": "Signed",
     "done": "Done",
-    "finishSigning": "Finish (teacher)"
+    "finishSigning": "Finish (teacher)",
+    "homework": "Homework",
+    "homeworkStepHint": "Anything for the class to do before next time? It's added to the class's Homework tab and is due the next session unless you change it. Leave it empty or skip if there's none.",
+    "homeworkDescription": "What should the class do?",
+    "homeworkDueIn": "Due in",
+    "homeworkSessions": "Sessions",
+    "homeworkDays": "Days",
+    "homeworkNumberOfSessions": "Number of sessions",
+    "homeworkNumberOfDays": "Number of days",
+    "homeworkGraded": "Grade this homework",
+    "homeworkMaxGrade": "Maximum grade",
+    "skip": "Skip"
 }

@@ -21,6 +21,7 @@ import '../../../shared/services/general_service.dart';
 import '../../../shared/services/group_service.dart';
 import '../../../shared/services/student_progress_area_service.dart';
 import '../../../shared/theme/colors/app_colors.dart';
+import 'attendance_homework_screen.dart';
 import 'student_progress_area_screen.dart';
 import 'student_signature_screen.dart';
 
@@ -668,6 +669,20 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
       await collectSignatures();
       if (!mounted) return;
+
+      // First attendance with homework allowed: offer a homework (skippable) before progress.
+      if (attendanceCreation?.canAddHomework == true) {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => AttendanceHomeworkScreen(
+              groupTitle: widget.attendanceQModel.group!.title ?? '',
+              groupSessionId: widget.attendanceQModel.groupSession!.id,
+            ),
+          ),
+        );
+        if (!mounted) return;
+      }
 
       bool hasProgressAreas = false;
       try {

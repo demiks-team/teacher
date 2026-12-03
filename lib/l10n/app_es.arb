@@ -78,5 +78,16 @@
     "clearSignature": "Borrar",
     "signed": "Firmado",
     "done": "Listo",
-    "finishSigning": "Terminar (profesor)"
+    "finishSigning": "Terminar (profesor)",
+    "homework": "Tarea",
+    "homeworkStepHint": "¿Hay algo que la clase deba hacer para la próxima vez? Se añade a la pestaña Tareas de la clase y vence en la próxima sesión, salvo que lo cambies. Déjalo vacío u omite este paso si no hay ninguna.",
+    "homeworkDescription": "¿Qué debe hacer la clase?",
+    "homeworkDueIn": "Vence en",
+    "homeworkSessions": "Sesiones",
+    "homeworkDays": "Días",
+    "homeworkNumberOfSessions": "Número de sesiones",
+    "homeworkNumberOfDays": "Número de días",
+    "homeworkGraded": "Calificar esta tarea",
+    "homeworkMaxGrade": "Nota máxima",
+    "skip": "Omitir"
 }

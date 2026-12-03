@@ -263,4 +263,38 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get finishSigning => 'Terminar (profesor)';
+
+  @override
+  String get homework => 'Tarea';
+
+  @override
+  String get homeworkStepHint =>
+      '¿Hay algo que la clase deba hacer para la próxima vez? Se añade a la pestaña Tareas de la clase y vence en la próxima sesión, salvo que lo cambies. Déjalo vacío u omite este paso si no hay ninguna.';
+
+  @override
+  String get homeworkDescription => '¿Qué debe hacer la clase?';
+
+  @override
+  String get homeworkDueIn => 'Vence en';
+
+  @override
+  String get homeworkSessions => 'Sesiones';
+
+  @override
+  String get homeworkDays => 'Días';
+
+  @override
+  String get homeworkNumberOfSessions => 'Número de sesiones';
+
+  @override
+  String get homeworkNumberOfDays => 'Número de días';
+
+  @override
+  String get homeworkGraded => 'Calificar esta tarea';
+
+  @override
+  String get homeworkMaxGrade => 'Nota máxima';
+
+  @override
+  String get skip => 'Omitir';
 }

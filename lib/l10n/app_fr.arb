@@ -78,5 +78,16 @@
     "clearSignature": "Effacer",
     "signed": "Signé",
     "done": "Terminé",
-    "finishSigning": "Terminer (enseignant)"
+    "finishSigning": "Terminer (enseignant)",
+    "homework": "Devoir",
+    "homeworkStepHint": "Y a-t-il quelque chose à faire pour la prochaine fois ? Le devoir est ajouté à l'onglet Devoirs de la classe et est à rendre à la séance suivante, sauf si vous changez l'échéance. Laissez le champ vide ou passez cette étape s'il n'y en a pas.",
+    "homeworkDescription": "Que doit faire la classe ?",
+    "homeworkDueIn": "À rendre dans",
+    "homeworkSessions": "Séances",
+    "homeworkDays": "Jours",
+    "homeworkNumberOfSessions": "Nombre de séances",
+    "homeworkNumberOfDays": "Nombre de jours",
+    "homeworkGraded": "Noter ce devoir",
+    "homeworkMaxGrade": "Note maximale",
+    "skip": "Passer"
 }

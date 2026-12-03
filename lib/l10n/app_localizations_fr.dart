@@ -265,4 +265,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get finishSigning => 'Terminer (enseignant)';
+
+  @override
+  String get homework => 'Devoir';
+
+  @override
+  String get homeworkStepHint =>
+      'Y a-t-il quelque chose à faire pour la prochaine fois ? Le devoir est ajouté à l\'onglet Devoirs de la classe et est à rendre à la séance suivante, sauf si vous changez l\'échéance. Laissez le champ vide ou passez cette étape s\'il n\'y en a pas.';
+
+  @override
+  String get homeworkDescription => 'Que doit faire la classe ?';
+
+  @override
+  String get homeworkDueIn => 'À rendre dans';
+
+  @override
+  String get homeworkSessions => 'Séances';
+
+  @override
+  String get homeworkDays => 'Jours';
+
+  @override
+  String get homeworkNumberOfSessions => 'Nombre de séances';
+
+  @override
+  String get homeworkNumberOfDays => 'Nombre de jours';
+
+  @override
+  String get homeworkGraded => 'Noter ce devoir';
+
+  @override
+  String get homeworkMaxGrade => 'Note maximale';
+
+  @override
+  String get skip => 'Passer';
 }

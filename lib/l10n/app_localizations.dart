@@ -579,6 +579,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish (teacher)'**
   String get finishSigning;
+
+  /// No description provided for @homework.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework'**
+  String get homework;
+
+  /// No description provided for @homeworkStepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything for the class to do before next time? It\'s added to the class\'s Homework tab and is due the next session unless you change it. Leave it empty or skip if there\'s none.'**
+  String get homeworkStepHint;
+
+  /// No description provided for @homeworkDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the class do?'**
+  String get homeworkDescription;
+
+  /// No description provided for @homeworkDueIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in'**
+  String get homeworkDueIn;
+
+  /// No description provided for @homeworkSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get homeworkSessions;
+
+  /// No description provided for @homeworkDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get homeworkDays;
+
+  /// No description provided for @homeworkNumberOfSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of sessions'**
+  String get homeworkNumberOfSessions;
+
+  /// No description provided for @homeworkNumberOfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of days'**
+  String get homeworkNumberOfDays;
+
+  /// No description provided for @homeworkGraded.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade this homework'**
+  String get homeworkGraded;
+
+  /// No description provided for @homeworkMaxGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum grade'**
+  String get homeworkMaxGrade;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
 }
 
 class _AppLocalizationsDelegate

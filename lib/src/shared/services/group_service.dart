@@ -110,6 +110,26 @@ class GroupService {
     }
   }
 
+  /// Adds a homework to the session's class from the attendance flow. The API takes the class and
+  /// session number from the session; [deadlineType] is 1 = sessions, 2 = days; [grade] null = not graded.
+  Future<void> addSessionHomework(int groupSessionId,
+      {required String description,
+      required int deadlineType,
+      required int deadline,
+      double? grade}) async {
+    await DioApi().dio.post(
+        '${dotenv.env['api']}groups/sessions/$groupSessionId/homework',
+        options: Options(headers: {
+          HttpHeaders.contentTypeHeader: "application/json",
+        }),
+        data: jsonEncode({
+          "description": description,
+          "deadlineType": deadlineType,
+          "deadline": deadline,
+          "grade": grade,
+        }));
+  }
+
   Future<bool> saveAttendance(AttendanceCreationModel attendances) async {
     Response response = await DioApi()
         .dio
