@@ -65,6 +65,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il y avait un problème. Nous avons enregistré les détails techniques pour une enquête plus approfondie.';
 
   @override
+  String get connectionError =>
+      'Impossible de joindre le serveur. Vérifiez votre connexion internet et réessayez.';
+
+  @override
   String get passwordComplexity =>
       'Les mots de passe doivent comporter au moins 8 caractères et contenir au moins 3 des éléments suivants: majuscule (A-Z), minuscule (a-z), nombre (0-9) et caractère spécial (par exemple,!@#\$%^&*)';
 
@@ -230,4 +234,76 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get absenceReasonParagraph14 => 'Absent selon § 14 (4) IntV';
+
+  @override
+  String get studentSignatures => 'Signatures des étudiants';
+
+  @override
+  String get handDeviceToStudents =>
+      'La présence est enregistrée. Veuillez passer l\'appareil à vos étudiants pour que chacun signe la feuille de présence.';
+
+  @override
+  String get startSigning => 'Commencer';
+
+  @override
+  String get skipSignatures => 'Passer';
+
+  @override
+  String get selectYourName => 'Veuillez choisir votre nom dans la liste.';
+
+  @override
+  String get returnDeviceToTeacher =>
+      'Tout le monde a signé. Veuillez rendre l\'appareil à votre enseignant.';
+
+  @override
+  String get signHere => 'Veuillez signer dans le cadre ci-dessous.';
+
+  @override
+  String get clearSignature => 'Effacer';
+
+  @override
+  String get signed => 'Signé';
+
+  @override
+  String get done => 'Terminé';
+
+  @override
+  String get finishSigning => 'Terminer (enseignant)';
+
+  @override
+  String get homework => 'Devoir';
+
+  @override
+  String get homeworkStepHint =>
+      'Y a-t-il quelque chose à faire pour la prochaine fois ? Le devoir est ajouté à l\'onglet Devoirs de la classe et est à rendre à la séance suivante, sauf si vous changez l\'échéance. Laissez le champ vide ou passez cette étape s\'il n\'y en a pas.';
+
+  @override
+  String get homeworkDescription => 'Que doit faire la classe ?';
+
+  @override
+  String get homeworkDueIn => 'À rendre dans';
+
+  @override
+  String get homeworkSessions => 'Séances';
+
+  @override
+  String get homeworkDays => 'Jours';
+
+  @override
+  String get homeworkNumberOfSessions => 'Nombre de séances';
+
+  @override
+  String get homeworkNumberOfDays => 'Nombre de jours';
+
+  @override
+  String get homeworkGraded => 'Noter ce devoir';
+
+  @override
+  String get homeworkMaxGrade => 'Note maximale';
+
+  @override
+  String get skip => 'Passer';
+
+  @override
+  String get joinsHybridClassOnline => 'Suit cette classe hybride en ligne.';
 }

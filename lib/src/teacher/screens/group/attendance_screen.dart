@@ -21,7 +21,9 @@ import '../../../shared/services/general_service.dart';
 import '../../../shared/services/group_service.dart';
 import '../../../shared/services/student_progress_area_service.dart';
 import '../../../shared/theme/colors/app_colors.dart';
+import 'attendance_homework_screen.dart';
 import 'student_progress_area_screen.dart';
+import 'student_signature_screen.dart';
 
 class AttendanceScreen extends StatefulWidget {
   final AttendanceQModel attendanceQModel;
@@ -156,9 +158,34 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         .getGroupEnrollments(widget.attendanceQModel.group!.id);
     await getGroupEnrollments.then((result) {
       setState(() {
+        onlineEnrollmentIds = result.where((e) => e.joinsOnline).map((e) => e.id).toSet();
         setGroupStudentsExceptSessionStudents(result);
       });
     });
+  }
+
+  /// Hybrid class (room + online): the group enrollments whose student joins online.
+  Set<int> onlineEnrollmentIds = {};
+
+  /// Camera icon with a tooltip next to a student who joins this hybrid class online; nothing otherwise.
+  Widget onlineStudentIcon(int? groupEnrollmentId) {
+    if (widget.attendanceQModel.group?.isHybrid != true ||
+        groupEnrollmentId == null ||
+        !onlineEnrollmentIds.contains(groupEnrollmentId)) {
+      return const SizedBox.shrink();
+    }
+    final message = AppLocalizations.of(context)!.joinsHybridClassOnline;
+    return Padding(
+      padding: const EdgeInsets.only(left: 6),
+      child: Tooltip(
+        message: message,
+        triggerMode: TooltipTriggerMode.tap,
+        child: Semantics(
+          label: message,
+          child: Icon(Icons.videocam, size: 20, color: HexColor.fromHex(AppColors.primaryColor)),
+        ),
+      ),
+    );
   }
 
   Future<void> getSchoolLevels() async {
@@ -665,55 +692,25 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       await _groupService.saveAttendance(att);
       if (!mounted) return;
 
-      bool hasProgressAreas = false;
-      try {
-        hasProgressAreas = await _progressAreaService.hasAnyProgressArea(
-            widget.attendanceQModel.group!.courseId);
-      } catch (e) {
-        debugPrint('hasAnyProgressArea error: $e');
-        hasProgressAreas = false;
-      }
-
+      // Steps after saving: signatures → student progress → homework. Each one is optional.
+      await collectSignatures();
       if (!mounted) return;
 
-      if (hasProgressAreas) {
-        try {
-          final groupEnrollmentIds = att.attendances!
-              .where((a) => a.groupEnrollmentId != null)
-              .map((a) => a.groupEnrollmentId!)
-              .toList();
+      await showProgressAreas(att);
+      if (!mounted) return;
 
-          final filter = ProgressAreaGroupFilterModel(
-            groupSessionId: widget.attendanceQModel.groupSession!.id,
-            groupEnrollmentIds: groupEnrollmentIds,
-          );
-
-          final progressAreaData =
-              await _progressAreaService.getAttendanceStudentProgressAreas(filter);
-
-          if (!mounted) return;
-
-          final hasStudents =
-              progressAreaData.progressAreaGroupSessionStudents?.isNotEmpty ==
-                  true;
-
-          if (hasStudents) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => StudentProgressAreaScreen(
-                  groupTitle:
-                      widget.attendanceQModel.group!.title ?? '',
-                  progressAreaGroupSession: progressAreaData,
-                ),
-              ),
-            );
-            return;
-          }
-        } catch (e) {
-          debugPrint('getAttendanceStudentProgressAreas error: $e');
-          // fall through to normal pop
-        }
+      // First attendance with homework allowed: offer a homework (skippable).
+      if (attendanceCreation?.canAddHomework == true) {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => AttendanceHomeworkScreen(
+              groupTitle: widget.attendanceQModel.group!.title ?? '',
+              groupSessionId: widget.attendanceQModel.groupSession!.id,
+            ),
+          ),
+        );
+        if (!mounted) return;
       }
 
       Navigator.pop(context, true);
@@ -723,6 +720,80 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         isSaving = false;
       });
     }
+  }
+
+  /// The student progress step, when the course has progress areas with students in this session.
+  Future<void> showProgressAreas(AttendanceCreationModel att) async {
+    bool hasProgressAreas = false;
+    try {
+      hasProgressAreas = await _progressAreaService.hasAnyProgressArea(
+          widget.attendanceQModel.group!.courseId);
+    } catch (e) {
+      debugPrint('hasAnyProgressArea error: $e');
+      hasProgressAreas = false;
+    }
+
+    if (!mounted || !hasProgressAreas) return;
+
+    try {
+      final groupEnrollmentIds = att.attendances!
+          .where((a) => a.groupEnrollmentId != null)
+          .map((a) => a.groupEnrollmentId!)
+          .toList();
+
+      final filter = ProgressAreaGroupFilterModel(
+        groupSessionId: widget.attendanceQModel.groupSession!.id,
+        groupEnrollmentIds: groupEnrollmentIds,
+      );
+
+      final progressAreaData =
+          await _progressAreaService.getAttendanceStudentProgressAreas(filter);
+
+      if (!mounted) return;
+
+      if (progressAreaData.progressAreaGroupSessionStudents?.isNotEmpty == true) {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => StudentProgressAreaScreen(
+              groupTitle: widget.attendanceQModel.group!.title ?? '',
+              progressAreaGroupSession: progressAreaData,
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      debugPrint('getAttendanceStudentProgressAreas error: $e');
+      // move on to the next step
+    }
+  }
+
+
+  /// Classes with "Collect signature": students sign on this device before the teacher moves on.
+  /// collectSignature == null (field not sent) still asks the API, which answers 404 when it is off.
+  Future<void> collectSignatures() async {
+    if (widget.attendanceQModel.group?.collectSignature == false) return;
+
+    List<AttendanceModel> toSign;
+    try {
+      toSign = await _groupService
+          .getStudentsForSignature(widget.attendanceQModel.groupSession!.id);
+    } catch (e) {
+      return;
+    }
+    if (!mounted || toSign.isEmpty || toSign.every((a) => a.didStudentSign == true)) {
+      return;
+    }
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => StudentSignatureScreen(
+          groupTitle: widget.attendanceQModel.group!.title ?? '',
+          attendances: toSign,
+        ),
+      ),
+    );
   }
 
   List<int> selectedStatusValues = [];
@@ -1234,6 +1305,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                               ),
                                             ),
                                           ),
+                                          onlineStudentIcon(attendanceCreation!.attendances![index].groupEnrollment?.id),
                                         ],
                                       ),
                                       Builder(builder: (context) {
@@ -1519,6 +1591,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                             ),
                                           ),
                                         ),
+                                        onlineStudentIcon(groupEnrollment.id),
                                       ],
                                     ),
                                 ],

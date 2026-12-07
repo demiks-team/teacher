@@ -7,6 +7,7 @@ import 'package:teacher/l10n/app_localizations.dart';
 import 'package:teacher/src/infrastructure/notification.dart';
 import 'package:teacher/src/shared/helpers/navigation_service/navigation_service.dart';
 
+import '../../../shared/helpers/network_error.dart';
 import '../../../shared/secure_storage.dart';
 import '../../../site/screens/login_screen.dart';
 import '../../services/authentication_service.dart';
@@ -143,6 +144,12 @@ class ErrorsInterceptor extends Interceptor {
           }
         }
       // throw NoInternetConnectionException(err.requestOptions);
+    }
+
+    // The request never reached the server: tell the teacher to check the connection. The error is
+    // still passed on so the screen can stop its spinner; ErrorLogger doesn't log it.
+    if (isNetworkError(err)) {
+      showConnectionError();
     }
 
     return handler.next(err);

@@ -16,12 +16,12 @@ Future<void> main() async {
     runApp(const App());
   }, (error, stackTrace) async {
     var errorLogger = ErrorLogger();
-    await errorLogger.logError(error.toString(), stackTrace);
+    await errorLogger.report(error, stackTrace);
     // return true;
   });
 
   FlutterError.onError = (FlutterErrorDetails details) {
     var errorLogger = ErrorLogger();
-    errorLogger.logError(details.exceptionAsString(), details.stack!);
+    errorLogger.report(details.exception, details.stack ?? StackTrace.current);
   };
 }

@@ -64,6 +64,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'There was a problem. We logged the technical details for further investigation.';
 
   @override
+  String get connectionError =>
+      'Can\'t reach the server. Check your internet connection and try again.';
+
+  @override
   String get passwordComplexity =>
       'Passwords must be at least 8 characters and contain at 3 of the following: upper case (A-Z), lower case (a-z), number (0-9) and special character (e.g. !@#\$%^&*)';
 
@@ -228,4 +232,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get absenceReasonParagraph14 => 'Absent under § 14 (4) IntV';
+
+  @override
+  String get studentSignatures => 'Student signatures';
+
+  @override
+  String get handDeviceToStudents =>
+      'Attendance is saved. Please hand the device to your students so each of them can sign the attendance list.';
+
+  @override
+  String get startSigning => 'Start';
+
+  @override
+  String get skipSignatures => 'Skip';
+
+  @override
+  String get selectYourName => 'Please select your name from the list.';
+
+  @override
+  String get returnDeviceToTeacher =>
+      'Everyone has signed. Please return the device to your teacher.';
+
+  @override
+  String get signHere => 'Please sign in the box below.';
+
+  @override
+  String get clearSignature => 'Clear';
+
+  @override
+  String get signed => 'Signed';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get finishSigning => 'Finish (teacher)';
+
+  @override
+  String get homework => 'Homework';
+
+  @override
+  String get homeworkStepHint =>
+      'Anything for the class to do before next time? It\'s added to the class\'s Homework tab and is due the next session unless you change it. Leave it empty or skip if there\'s none.';
+
+  @override
+  String get homeworkDescription => 'What should the class do?';
+
+  @override
+  String get homeworkDueIn => 'Due in';
+
+  @override
+  String get homeworkSessions => 'Sessions';
+
+  @override
+  String get homeworkDays => 'Days';
+
+  @override
+  String get homeworkNumberOfSessions => 'Number of sessions';
+
+  @override
+  String get homeworkNumberOfDays => 'Number of days';
+
+  @override
+  String get homeworkGraded => 'Grade this homework';
+
+  @override
+  String get homeworkMaxGrade => 'Maximum grade';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get joinsHybridClassOnline => 'Joins this hybrid class online.';
 }

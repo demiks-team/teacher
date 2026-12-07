@@ -64,6 +64,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Había un problema. Registramos los detalles técnicos para una mayor investigación.';
 
   @override
+  String get connectionError =>
+      'No se puede conectar con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.';
+
+  @override
   String get passwordComplexity =>
       'Las contraseñas deben tener al menos 8 caracteres y contener al menos 3 de los siguientes: mayúsculas (A-Z), minúsculas (a-z), números (0-9) y caracteres especiales (por ejemplo,!@#\$%^&*)';
 
@@ -228,4 +232,76 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get absenceReasonParagraph14 => 'Ausente según § 14 (4) IntV';
+
+  @override
+  String get studentSignatures => 'Firmas de los estudiantes';
+
+  @override
+  String get handDeviceToStudents =>
+      'La asistencia se ha guardado. Entrega el dispositivo a tus estudiantes para que cada uno firme la lista de asistencia.';
+
+  @override
+  String get startSigning => 'Empezar';
+
+  @override
+  String get skipSignatures => 'Omitir';
+
+  @override
+  String get selectYourName => 'Selecciona tu nombre en la lista.';
+
+  @override
+  String get returnDeviceToTeacher =>
+      'Todos han firmado. Devuelve el dispositivo a tu profesor.';
+
+  @override
+  String get signHere => 'Firma en el recuadro de abajo.';
+
+  @override
+  String get clearSignature => 'Borrar';
+
+  @override
+  String get signed => 'Firmado';
+
+  @override
+  String get done => 'Listo';
+
+  @override
+  String get finishSigning => 'Terminar (profesor)';
+
+  @override
+  String get homework => 'Tarea';
+
+  @override
+  String get homeworkStepHint =>
+      '¿Hay algo que la clase deba hacer para la próxima vez? Se añade a la pestaña Tareas de la clase y vence en la próxima sesión, salvo que lo cambies. Déjalo vacío u omite este paso si no hay ninguna.';
+
+  @override
+  String get homeworkDescription => '¿Qué debe hacer la clase?';
+
+  @override
+  String get homeworkDueIn => 'Vence en';
+
+  @override
+  String get homeworkSessions => 'Sesiones';
+
+  @override
+  String get homeworkDays => 'Días';
+
+  @override
+  String get homeworkNumberOfSessions => 'Número de sesiones';
+
+  @override
+  String get homeworkNumberOfDays => 'Número de días';
+
+  @override
+  String get homeworkGraded => 'Calificar esta tarea';
+
+  @override
+  String get homeworkMaxGrade => 'Nota máxima';
+
+  @override
+  String get skip => 'Omitir';
+
+  @override
+  String get joinsHybridClassOnline => 'Asiste en línea a esta clase híbrida.';
 }

@@ -35,6 +35,10 @@ class AttendanceCreationModel {
   // Funded classes only (output): the absence reasons to offer and the rows they apply to.
   List<FundingAbsenceReason>? absenceReasons;
   List<int>? fundedGroupEnrollmentIds;
+  // Output: offer the "Homework" step after saving (homework allowed for this
+  // teacher and class, first attendance of the session only).
+  bool canAddHomework = false;
+  int? sessionNumber;
 
   factory AttendanceCreationModel.fromJson(Map<String, dynamic> json) =>
       AttendanceCreationModel(
@@ -65,7 +69,9 @@ class AttendanceCreationModel {
         fundedGroupEnrollmentIds: json["fundedGroupEnrollmentIds"] != null
             ? List<int>.from(json["fundedGroupEnrollmentIds"])
             : null,
-      );
+      )
+        ..canAddHomework = json["canAddHomework"] == true
+        ..sessionNumber = json["sessionNumber"];
   Map<String, dynamic> toJson() {
     List<Map<String, dynamic>> attendancesJsonList =
         attendances?.map((attendance) => attendance.toJson()).toList() ?? [];

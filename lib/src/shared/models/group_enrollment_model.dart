@@ -23,6 +23,7 @@ class GroupEnrollmentModel {
     this.canStudentPrintCertificate,
     this.evaluationIsNotNecessary,
     this.canStudentPrintReportCard,
+    this.studyMode,
   });
 
   int id;
@@ -38,6 +39,10 @@ class GroupEnrollmentModel {
   bool? canStudentPrintCertificate;
   bool? evaluationIsNotNecessary;
   bool? canStudentPrintReportCard;
+  // Api StudyMode: 1 online, 2 in person; null = in person. Effective value (falls back to the course's).
+  int? studyMode;
+
+  bool get joinsOnline => studyMode == 1;
 
   factory GroupEnrollmentModel.fromJson(Map<String, dynamic> json) =>
       GroupEnrollmentModel(
@@ -58,6 +63,7 @@ class GroupEnrollmentModel {
         canStudentPrintCertificate: json["canStudentPrintCertificate"],
         evaluationIsNotNecessary: json["evaluationIsNotNecessary"],
         canStudentPrintReportCard: json["studentId"],
+        studyMode: json["studyMode"],
       );
   Map<String, dynamic> toJson() => {
         "id": id,
@@ -73,5 +79,6 @@ class GroupEnrollmentModel {
         "canStudentPrintCertificate": canStudentPrintCertificate,
         "evaluationIsNotNecessary": evaluationIsNotNecessary,
         "canStudentPrintReportCard": studentId,
+        "studyMode": studyMode,
       };
 }

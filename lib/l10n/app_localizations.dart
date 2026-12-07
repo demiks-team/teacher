@@ -208,6 +208,12 @@ abstract class AppLocalizations {
   /// **'There was a problem. We logged the technical details for further investigation.'**
   String get generalError;
 
+  /// No description provided for @connectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Check your internet connection and try again.'**
+  String get connectionError;
+
   /// No description provided for @passwordComplexity.
   ///
   /// In en, this message translates to:
@@ -513,6 +519,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Absent under § 14 (4) IntV'**
   String get absenceReasonParagraph14;
+
+  /// No description provided for @studentSignatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Student signatures'**
+  String get studentSignatures;
+
+  /// No description provided for @handDeviceToStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is saved. Please hand the device to your students so each of them can sign the attendance list.'**
+  String get handDeviceToStudents;
+
+  /// No description provided for @startSigning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startSigning;
+
+  /// No description provided for @skipSignatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipSignatures;
+
+  /// No description provided for @selectYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your name from the list.'**
+  String get selectYourName;
+
+  /// No description provided for @returnDeviceToTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has signed. Please return the device to your teacher.'**
+  String get returnDeviceToTeacher;
+
+  /// No description provided for @signHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in the box below.'**
+  String get signHere;
+
+  /// No description provided for @clearSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearSignature;
+
+  /// No description provided for @signed.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get signed;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @finishSigning.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish (teacher)'**
+  String get finishSigning;
+
+  /// No description provided for @homework.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework'**
+  String get homework;
+
+  /// No description provided for @homeworkStepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything for the class to do before next time? It\'s added to the class\'s Homework tab and is due the next session unless you change it. Leave it empty or skip if there\'s none.'**
+  String get homeworkStepHint;
+
+  /// No description provided for @homeworkDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the class do?'**
+  String get homeworkDescription;
+
+  /// No description provided for @homeworkDueIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in'**
+  String get homeworkDueIn;
+
+  /// No description provided for @homeworkSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get homeworkSessions;
+
+  /// No description provided for @homeworkDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get homeworkDays;
+
+  /// No description provided for @homeworkNumberOfSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of sessions'**
+  String get homeworkNumberOfSessions;
+
+  /// No description provided for @homeworkNumberOfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of days'**
+  String get homeworkNumberOfDays;
+
+  /// No description provided for @homeworkGraded.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade this homework'**
+  String get homeworkGraded;
+
+  /// No description provided for @homeworkMaxGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum grade'**
+  String get homeworkMaxGrade;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @joinsHybridClassOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Joins this hybrid class online.'**
+  String get joinsHybridClassOnline;
 }
 
 class _AppLocalizationsDelegate
