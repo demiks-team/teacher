@@ -117,6 +117,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     Future<AttendanceCreationModel> getAttendanceCreation = _groupService
         .getSessionStudents(widget.attendanceQModel.groupSession!.id);
     await getAttendanceCreation.then((result) {
+      if (!mounted) return;
       setState(() {
         attendanceCreation = result;
         var cloneJson = jsonEncode(result.toJson());
@@ -157,6 +158,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     Future<List<GroupEnrollmentModel>> getGroupEnrollments = _groupService
         .getGroupEnrollments(widget.attendanceQModel.group!.id);
     await getGroupEnrollments.then((result) {
+      if (!mounted) return;
       setState(() {
         onlineEnrollmentIds = result.where((e) => e.joinsOnline).map((e) => e.id).toSet();
         setGroupStudentsExceptSessionStudents(result);
@@ -191,6 +193,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   Future<void> getSchoolLevels() async {
     Future<List<LevelModel>> getLevels = _generalService.getSchoolLevels();
     await getLevels.then((result) {
+      if (!mounted) return;
       setState(() {
         levels = result;
         LevelModel newLevel = LevelModel(id: 0);
