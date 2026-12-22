@@ -4,6 +4,7 @@ import 'package:teacher/l10n/app_localizations.dart';
 import 'package:teacher/src/shared/helpers/colors/hex_color.dart';
 import 'package:teacher/src/shared/services/group_service.dart';
 import 'package:teacher/src/shared/theme/colors/app_colors.dart';
+import 'package:teacher/src/teacher/shared-widgets/session_app_bar_title.dart';
 
 /// Optional step after a first attendance: give the class a homework. Defaults to "due the next
 /// session, not graded", so the teacher only types what to do. Leaving it empty, Skip and the back
@@ -11,11 +12,15 @@ import 'package:teacher/src/shared/theme/colors/app_colors.dart';
 class AttendanceHomeworkScreen extends StatefulWidget {
   final String groupTitle;
   final int groupSessionId;
+  final String? sessionStartDate;
+  final String? sessionEndDate;
 
   const AttendanceHomeworkScreen({
     super.key,
     required this.groupTitle,
     required this.groupSessionId,
+    this.sessionStartDate,
+    this.sessionEndDate,
   });
 
   @override
@@ -92,7 +97,11 @@ class _AttendanceHomeworkScreenState extends State<AttendanceHomeworkScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.groupTitle),
+        title: SessionAppBarTitle(
+          title: widget.groupTitle,
+          startDate: widget.sessionStartDate,
+          endDate: widget.sessionEndDate,
+        ),
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: accent),
           onPressed: _isSaving ? null : _skip,

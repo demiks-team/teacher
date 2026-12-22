@@ -21,6 +21,7 @@ import '../../../shared/services/general_service.dart';
 import '../../../shared/services/group_service.dart';
 import '../../../shared/services/student_progress_area_service.dart';
 import '../../../shared/theme/colors/app_colors.dart';
+import 'package:teacher/src/teacher/shared-widgets/session_app_bar_title.dart';
 import 'attendance_homework_screen.dart';
 import 'student_progress_area_screen.dart';
 import 'student_signature_screen.dart';
@@ -710,6 +711,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             builder: (context) => AttendanceHomeworkScreen(
               groupTitle: widget.attendanceQModel.group!.title ?? '',
               groupSessionId: widget.attendanceQModel.groupSession!.id,
+              sessionStartDate: widget.attendanceQModel.groupSession!.startDate,
+              sessionEndDate: widget.attendanceQModel.groupSession!.endDate,
             ),
           ),
         );
@@ -761,6 +764,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             builder: (context) => StudentProgressAreaScreen(
               groupTitle: widget.attendanceQModel.group!.title ?? '',
               progressAreaGroupSession: progressAreaData,
+              sessionStartDate: widget.attendanceQModel.groupSession!.startDate,
+              sessionEndDate: widget.attendanceQModel.groupSession!.endDate,
             ),
           ),
         );
@@ -947,7 +952,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           length: 4,
           child: Scaffold(
             appBar: AppBar(
-              title: Text(widget.attendanceQModel.group!.title!.toString()),
+              title: SessionAppBarTitle(
+                title: widget.attendanceQModel.group!.title ?? '',
+                startDate: widget.attendanceQModel.groupSession?.startDate,
+                endDate: widget.attendanceQModel.groupSession?.endDate,
+              ),
               leading: IconButton(
                 icon: Icon(
                   Icons.arrow_back,

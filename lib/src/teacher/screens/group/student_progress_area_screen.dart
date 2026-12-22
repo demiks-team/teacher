@@ -7,15 +7,20 @@ import 'package:teacher/src/shared/models/progress_area_group_session_student_it
 import 'package:teacher/src/shared/models/progress_area_group_session_student_model.dart';
 import 'package:teacher/src/shared/services/student_progress_area_service.dart';
 import 'package:teacher/src/shared/theme/colors/app_colors.dart';
+import 'package:teacher/src/teacher/shared-widgets/session_app_bar_title.dart';
 
 class StudentProgressAreaScreen extends StatefulWidget {
   final String groupTitle;
   final ProgressAreaGroupSessionModel progressAreaGroupSession;
+  final String? sessionStartDate;
+  final String? sessionEndDate;
 
   const StudentProgressAreaScreen({
     super.key,
     required this.groupTitle,
     required this.progressAreaGroupSession,
+    this.sessionStartDate,
+    this.sessionEndDate,
   });
 
   @override
@@ -211,7 +216,11 @@ class _StudentProgressAreaScreenState extends State<StudentProgressAreaScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.groupTitle),
+        title: SessionAppBarTitle(
+          title: widget.groupTitle,
+          startDate: widget.sessionStartDate,
+          endDate: widget.sessionEndDate,
+        ),
         leading: IconButton(
           icon: Icon(Icons.arrow_back,
               color: HexColor.fromHex(AppColors.accentColor)),
